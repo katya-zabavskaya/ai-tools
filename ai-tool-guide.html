@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Как создать свой инструмент с помощью ChatGPT</title>
+<style>
+:root{color-scheme:light;--ink:#30221e;--accent:#6e3b2b;--dark:#291b17;--paper:#f8eee5;--soft:#f1e0d1;--line:#e5d0bf;--muted:#66504a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:970px;margin:auto;padding:28px 22px 65px}
+a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #a96446;outline-offset:4px}
+.hero{background:var(--dark);color:#fff4ea;border-radius:26px;padding:clamp(30px,6vw,68px);position:relative;overflow:hidden}
+.eyebrow{display:block;color:#f0bb9d;font-size:.73rem;letter-spacing:.11em;font-weight:800;margin-bottom:20px}
+h1{font-size:clamp(2.3rem,6.1vw,4.7rem);line-height:1.04;letter-spacing:-.056em;margin:0 0 23px;max-width:15ch}
+.hero p{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:37ch;color:#f1d7c8;margin:0}
+.start,.cta{background:#ffe8d8;color:#4e2c23;text-decoration:none;font-weight:750;border-radius:11px;padding:12px 19px;display:inline-block;margin-top:24px}
+.start:hover,.cta:hover{background:#fff4ea}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:17px 0 20px;font-size:.88rem;font-weight:650;color:var(--accent)}
+nav a{padding:5px 0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);margin:16px 0;scroll-margin-top:12px}
+h2{font-size:clamp(1.55rem,3.8vw,2.25rem);line-height:1.16;letter-spacing:-.035em;margin:0 0 15px}
+h3{font-size:1.12rem;margin:0 0 8px}p{margin:.65em 0 1em}p:last-child{margin-bottom:0}
+.step{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:0 0 8px;display:block}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.example{background:#fbf4ee;padding:16px 18px;border-radius:12px;border:1px solid var(--line);font-size:.97rem}
+.example strong{display:block;color:var(--accent);margin-bottom:3px}
+.questions{list-style:none;padding:0;counter-reset:q;margin:20px 0}.questions li{display:flex;align-items:flex-start;gap:12px;margin:10px 0;padding:12px;background:#fbf4ee;border-radius:10px}.questions li:before{counter-increment:q;content:counter(q);border-radius:99px;background:var(--soft);color:var(--accent);font-weight:750;width:28px;height:28px;display:grid;place-items:center;flex:none}
+.prompt-wrap{border:1px solid #d5b9ab;border-radius:15px;overflow:hidden;margin-top:18px;background:#fdf8f3}
+.prompt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f1e0d1;padding:13px 15px}
+.prompt-top strong{font-size:1rem}
+button{color:white;background:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}button:hover{background:#593022}
+textarea{width:100%;display:block;min-height:450px;resize:vertical;border:0;border-radius:0;background:#fdf8f3;color:var(--ink);font:inherit;line-height:1.6;padding:20px}
+.status{margin:0;padding:0 15px;color:var(--accent);font-size:.9rem}.status:empty{display:none}.status:not(:empty){padding:10px 15px 14px}
+ul{padding-left:22px;margin:14px 0}li{margin:7px 0}
+.note{background:var(--soft);padding:17px 20px;border-radius:13px;margin:23px 0 0}
+footer{padding:clamp(25px,5vw,43px);background:var(--dark);border-radius:20px;color:#fff4ea;margin-top:20px}footer p{color:#f1d7c8}footer .name{display:block;font-weight:750;margin:22px 0 0;color:#fff4ea}
+@media(max-width:600px){main{padding:12px 12px 40px}.hero{border-radius:19px;padding:28px 22px 32px}.panel{border-radius:15px}.examples{grid-template-columns:1fr}.prompt-top{align-items:flex-start;flex-direction:column}.prompt-top button{width:100%}textarea{padding:14px;min-height:420px;font-size:.94rem}nav{gap:4px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<span class="eyebrow">КАТЯ ЗАБАВСКАЯ · НЕТИПИЧНЫЙ МАРКЕТОЛОГ</span>
+<h1>Как создать свой инструмент с помощью ChatGPT</h1>
+<p>Интерактивная диагностика, калькулятор, анкета или тренажёр. Под свою задачу, без навыков программирования.</p>
+<a class="start" href="#step1">Начать ↓</a>
+</header>
+<nav aria-label="Разделы инструкции"><a href="#step1">1. Задача</a><a href="#step2">2. Промпт</a><a href="#step3">3. Доработка</a><a href="#step4">4. Проверка</a></nav>
+<section class="panel">
+<h2>Что можно создать?</h2>
+<p>Инструмент, которым ты только что воспользовалась, можно адаптировать практически под любую задачу.</p>
+<div class="examples">
+<div class="example"><strong>Психологу</strong>Анкету для подготовки к первой консультации.</div>
+<div class="example"><strong>Коучу</strong>Инструмент для постановки целей.</div>
+<div class="example"><strong>Маркетологу</strong>Диагностику готовности продукта к запуску.</div>
+<div class="example"><strong>Продюсеру</strong>Калькулятор финансовой модели запуска.</div>
+<div class="example"><strong>Наставнику</strong>Проверку готовности ученика к следующему этапу.</div>
+<div class="example"><strong>Преподавателю</strong>Интерактивный тренажёр.</div>
+</div>
+<p>Это может быть полезный подарок для подписчиков, лид-магнит, часть обучения или инструмент для собственной работы.</p>
+<p><strong>И писать код самостоятельно тебе не придётся.</strong></p>
+</section>
+<section class="panel" id="step1">
+<span class="step">Шаг 1</span><h2>Определи задачу</h2>
+<p>Ответь на три вопроса:</p>
+<ol class="questions">
+<li>Для кого я хочу создать инструмент?</li>
+<li>Какую задачу он должен помочь решить?</li>
+<li>Что человек должен получить в результате?</li>
+</ol>
+<p>Не обязательно заранее продумывать всю логику. С этим тебе поможет ChatGPT.</p>
+</section>
+<section class="panel" id="step2">
+<span class="step">Шаг 2</span><h2>Скопируй промпт в ChatGPT</h2>
+<div class="prompt-wrap">
+<div class="prompt-top"><strong>Готовый промпт</strong><button type="button" id="copy">Скопировать промпт</button></div>
+<textarea id="prompt" readonly spellcheck="false" aria-label="Полный промпт для создания инструмента">Ты — разработчик интерактивных инструментов и специалист по проектированию пользовательского опыта.
+
+Помоги мне создать самостоятельный интерактивный HTML-инструмент, которым можно пользоваться в браузере.
+
+Моя ниша: [укажи свою нишу]
+
+Для кого создаём инструмент: [опиши аудиторию]
+
+Моя идея: [расскажи, какой инструмент хочешь создать и какую задачу он должен решать]
+
+Работай поэтапно.
+
+ЭТАП 1. РАЗРАБОТКА ИДЕИ
+
+Помоги мне продумать:
+
+— какую конкретную задачу будет решать инструмент;
+— какие данные должен вводить пользователь;
+— какие вопросы необходимо ему задать;
+— какие действия он должен выполнить;
+— какой результат он должен получить;
+— по каким правилам будет формироваться результат.
+
+Задавай мне конкретные вопросы, если информации недостаточно.
+
+Предлагай варианты реализации, объясняй их преимущества простым языком.
+
+Не придумывай за меня профессиональные методики, критерии оценки и формулы расчётов.
+
+ЭТАП 2. СОГЛАСОВАНИЕ
+
+Предложи структуру инструмента и опиши, как человек будет им пользоваться от открытия до получения результата.
+
+Определи, какие задачи можно выполнять непосредственно внутри HTML-файла, а для каких потребуется обращение к нейросети.
+
+Дождись моего согласования.
+
+ЭТАП 3. СОЗДАНИЕ ИНСТРУМЕНТА
+
+После согласования создай готовый самостоятельный HTML-файл.
+
+Требования:
+
+— современный, привлекательный дизайн;
+— понятная навигация;
+— удобное использование с телефона и компьютера;
+— необходимые поля ввода и кнопки;
+— формирование результата на основе введённых данных;
+— возможность скопировать результат или начать заново;
+— корректная обработка незаполненных полей;
+— отсутствие необходимости устанавливать дополнительные программы;
+— по возможности работа без внешних сервисов и подключения к интернету.
+
+Если для решения задачи необходима нейросеть, предусмотрим формирование готового персонализированного промпта, который пользователь сможет скопировать в ChatGPT.
+
+ЭТАП 4. ПРОВЕРКА
+
+Проверь работу инструмента на нескольких разных примерах.
+
+Проверь кнопки, расчёты, логику формирования результата, повторное использование и отображение на мобильных устройствах.
+
+Если обнаружишь ошибки, исправь их.
+
+Предоставь мне готовый HTML-файл для скачивания и краткую инструкцию по его использованию.
+
+Не ограничивайся написанием кода или объяснением того, как можно реализовать мою идею. Мне нужен работающий инструмент.</textarea>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section class="panel" id="step3">
+<span class="step">Шаг 3</span><h2>Доработай инструмент под себя</h2>
+<p>Когда получишь первый вариант, открой файл в браузере и попробуй им воспользоваться.</p>
+<p>Что-то не нравится? Просто расскажи об этом ChatGPT.</p>
+<p>Например:</p>
+<ul>
+<li>Сделай дизайн в цветах моего бренда.</li>
+<li>Добавь ещё один вариант ответа.</li>
+<li>Показывай вопросы по одному.</li>
+<li>Сделай результат более подробным.</li>
+<li>Добавь возможность сохранить результат.</li>
+<li>Размести в конце мои контакты и ссылку на Telegram.</li>
+</ul>
+<p>Не нужно самостоятельно искать нужную строчку кода. Описывай, что хочешь изменить, обычными словами, а ChatGPT попроси вернуть обновлённый файл.</p>
+</section>
+<section class="panel" id="step4">
+<span class="step">Шаг 4</span><h2>Проверь и поделись</h2>
+<p>Пройди инструмент несколько раз с разными ответами. Убедись, что все кнопки работают, результаты корректны, а пользоваться им удобно с телефона.</p>
+<p>Если внутри есть расчёты или профессиональные рекомендации, обязательно проверь их самостоятельно.</p>
+<p>После этого готовый HTML-файл можно отправлять клиентам, ученикам или подписчикам.</p>
+<aside class="note"><h3>Один важный момент</h3><p>Обычный HTML-файл не содержит внутри ChatGPT. Он может самостоятельно выполнять расчёты, обрабатывать ответы, формировать рекомендации по заданным правилам или собирать персонализированные промпты. Для полноценной встроенной нейросети потребуется дополнительное подключение.</p><p>Но даже без него можно создать огромное количество полезных инструментов.</p></aside>
+</section>
+<footer>
+<h2>Пробуй, экспериментируй и не ограничивай свою фантазию.</h2>
+<p>А если тебе интересно, что ещё можно создавать с помощью нейросетей, заглядывай в мой Telegram. Там я делюсь своими экспериментами, находками и практическими инструкциями.</p>
+<span class="name">Катя Забавская | Нетипичный Маркетолог</span>
+<a class="cta" href="https://t.me/katya_zabavskaya" target="_blank" rel="noopener noreferrer">Перейти в Telegram →</a>
+</footer>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click',async()=>{
+ const field=document.getElementById('prompt'),status=document.getElementById('status');
+ try {await navigator.clipboard.writeText(field.value);status.textContent='Промпт скопирован. Вставь его в ChatGPT.';}
+ catch {field.focus();field.select();let copied=false;try{copied=document.execCommand('copy')}catch(e){}status.textContent=copied?'Промпт скопирован. Вставь его в ChatGPT.':'Промпт выделен. Нажми Ctrl+C (Windows) или ⌘C (Mac).';}
+});
+</script>
+</body>
+</html>
